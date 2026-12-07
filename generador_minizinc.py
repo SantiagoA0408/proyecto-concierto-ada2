@@ -1,33 +1,4 @@
-"""
-Modulo generador de codigo MiniZinc.
-ADA II - Universidad del Valle
-
-Este modulo se encarga de:
-1. Recibir los datos validados del problema (N, M, lista de ciudades).
-2. Construir una cadena de texto que contiene un modelo formal de MiniZinc (.mzn).
-3. Asegurar que el codigo generado:
-   - Sea 100% compatible y ejecutable en MiniZinc IDE (con solvers como Gecode, Coin-BC, Chuffed).
-   - Este ampliamente comentado en espanol para facilitar la sustentacion oral ante el profesor.
-   - Modele adecuadamente las restricciones del problema (no caer en ciudades, distancia Manhattan).
-   - Plantee una funcion objetivo equilibrada (cercania y equidad entre ciudades).
-   - Incluya un bloque 'output' amigable y estructurado.
-"""
-
-
 def generar_codigo_minizinc(n: int, m: int, ciudades: list) -> str:
-    """
-    Genera el script completo de MiniZinc con los parametros inyectados
-    a partir de los datos procesados de la entrada.
-
-    Parametros:
-        n (int): Tamano del plano cuadrado [0, N] x [0, N].
-        m (int): Numero total de ciudades.
-        ciudades (list): Lista de diccionarios, donde cada elemento tiene:
-                         {'nombre': str, 'x': int, 'y': int}
-
-    Retorna:
-        str: Codigo fuente MiniZinc (.mzn) listo para copiar, pegar y ejecutar.
-    """
     # 1. Preparar las listas en formato de arreglo MiniZinc
     # Para los nombres, escapamos comillas si existieran por seguridad
     lista_nombres = [f'"{c["nombre"].replace(chr(34), "")}"' for c in ciudades]
@@ -41,27 +12,9 @@ def generar_codigo_minizinc(n: int, m: int, ciudades: list) -> str:
 
     # 2. Construir el archivo de MiniZinc con todas sus secciones comentadas
     codigo_mzn = f"""% ==============================================================================
-% PROYECTO 2 - ANALISIS Y DISENO DE ALGORITMOS II
-% PROBLEMA: ¿Donde pongo mi concierto? (Optimizacion con MiniZinc)
-% UNIVERSIDAD DEL VALLE
-% ==============================================================================
-%
-% DESCRIPCION DEL PROBLEMA:
-% Se busca ubicar un concierto en una coordenada entera (cx, cy) dentro de un
-% plano de dimensiones N x N (donde 0 <= cx <= N y 0 <= cy <= N).
-%
-% CRITERIOS A CUMPLIR:
-% 1. El concierto NO puede coincidir con la ubicacion de ninguna ciudad.
-% 2. La distancia entre el concierto y cada ciudad se calcula como distancia
-%    Manhattan: d_i = |cx - x_i| + |cy - y_i|.
-% 3. Criterio de Cercania y Equidad:
-%    - Para que el concierto sea accesible, debe estar cerca en promedio (minimizar max_dist).
-%    - Para que no favorezca a una ciudad sobre otra, la diferencia entre la ciudad
-%      mas lejana y la mas cercana (diferencia = max_dist - min_dist) debe ser minima.
-% ==============================================================================
 
 % ------------------------------------------------------------------------------
-% 1. PARAMETROS DEL MODELO (Instancia generada a partir de los datos de entrada)
+% 1. PARAMETROS DEL MODELO
 % ------------------------------------------------------------------------------
 int: N = {n};  % Tamano del lado del cuadrado que representa el departamento
 int: M = {m};  % Cantidad total de ciudades
@@ -109,16 +62,7 @@ constraint min_dist = min(dist);
 constraint diferencia = max_dist - min_dist;
 
 % ------------------------------------------------------------------------------
-% 4. FUNCION OBJETIVO (Equilibrio entre Cercania y Equidad)
-% ------------------------------------------------------------------------------
-% EXPLICACION PARA LA SUSTENTACION:
-% - Si unicamente minimizamos 'diferencia', el solver podria ubicar el concierto
-%   en una esquina muy lejana donde todas las ciudades queden a distancias casi
-%   identicas pero enormes (lo cual no tendria sentido practico).
-% - Si unicamente minimizamos la distancia, podria favorecerse en exceso a un
-%   grupo de ciudades dejando a otras aisladas.
-% - Por lo tanto, se combinan ambos objetivos ponderando la equidad y la cercania:
-%   Minimizamos: max_dist + diferencia
+% 4. FUNCION OBJETIVO
 % ------------------------------------------------------------------------------
 var int: funcion_objetivo = max_dist + diferencia;
 

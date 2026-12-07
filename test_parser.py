@@ -1,8 +1,3 @@
-"""
-Script de pruebas unitarias para el modulo parser_entrada.py.
-ADA II - Universidad del Valle
-"""
-
 import os
 import unittest
 from parser_entrada import parsear_entrada, ErrorEntrada

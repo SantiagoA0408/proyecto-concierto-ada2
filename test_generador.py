@@ -1,8 +1,3 @@
-"""
-Script de pruebas para el modulo generador_minizinc.py.
-ADA II - Universidad del Valle
-"""
-
 import unittest
 from generador_minizinc import generar_codigo_minizinc
 

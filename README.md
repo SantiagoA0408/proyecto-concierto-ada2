@@ -1,7 +1,7 @@
 # Proyecto 2 - Optimización: "¿Dónde pongo mi concierto?"
 **Curso:** Análisis y Diseño de Algoritmos II (ADA II)  
 **Profesor:** Miguel Ángel Askar Rodríguez, Mg.  
-**Universidad del Valle - Cali, Colombia**
+**Universidad del Valle - Tulua, Colombia**
 
 ---
 
@@ -89,7 +89,7 @@ python3 test_generador.py
 
 ---
 
-## 5. Modelo Matemático Formal (Para el Informe IEEE y Sustentación)
+## 5. Modelo Matemático Formal 
 
 ### 5.1. Definición Formal del Problema
 - **Plano discreto:** Coordenadas enteras dentro de $[0, N] \times [0, N]$.
@@ -129,7 +129,7 @@ $$\text{Minimizar } \quad Z = d_{\text{max}} + \Delta = d_{\text{max}} + (d_{\te
 
 ---
 
-## 6. Análisis de Casos Especiales (Recomendados por el Profesor)
+## 6. Análisis de Casos Especiales 
 
 Durante la sustentación se pueden evaluar casos límite:
 

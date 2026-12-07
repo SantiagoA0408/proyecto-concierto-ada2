@@ -1,53 +1,8 @@
-"""
-Modulo de parseo y validacion de entrada.
-ADA II - Universidad del Valle
-
-Este modulo se encarga de:
-1. Recibir el texto plano ingresado por el usuario (desde la interfaz grafica o un archivo).
-2. Procesar y limpiar las lineas de texto.
-3. Validar rigurosamente todas las restricciones del problema:
-   - Que N y M sean enteros positivos.
-   - Que la cantidad de ciudades descritas coincida exactamente con M.
-   - Que los nombres de ciudades (incluso con espacios como 'La Union') se lean bien.
-   - Que las coordenadas (X, Y) sean numeros enteros y esten dentro del rango [0, N].
-   - Detectar coordenadas duplicadas entre ciudades.
-4. Retornar los datos estructurados (N, M, lista de ciudades).
-"""
-
-
 class ErrorEntrada(Exception):
-    """
-    Excepcion personalizada para representar errores en el formato
-    o en los valores de los datos de entrada.
-    Permite mostrar mensajes amigables y descriptivos en la interfaz grafica.
-    """
     pass
 
 
 def parsear_entrada(texto: str) -> dict:
-    """
-    Procesa y valida el texto de entrada ingresado por el usuario.
-
-    Parametros:
-        texto (str): Texto con el formato:
-                     Linea 1: N (tamano del cuadrado del plano)
-                     Linea 2: M (numero de ciudades)
-                     Siguientes M lineas: NombreCiudad X Y
-
-    Retorna:
-        dict: Diccionario con la estructura:
-              {
-                  'N': int,
-                  'M': int,
-                  'ciudades': [
-                      {'nombre': str, 'x': int, 'y': int},
-                      ...
-                  ]
-              }
-
-    Lanza:
-        ErrorEntrada: Si ocurre cualquier inconsistencia con el formato o los valores.
-    """
     # 1. Validar que la entrada no sea nula o solo espacios en blanco
     if not texto or not texto.strip():
         raise ErrorEntrada("El area de texto esta vacia. Por favor ingresa los datos de entrada.")

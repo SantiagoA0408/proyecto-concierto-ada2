@@ -1,18 +1,3 @@
-"""
-Modulo de interfaz grafica de usuario (GUI) con Tkinter.
-ADA II - Universidad del Valle
-
-Este modulo implementa la ventana de la aplicacion que permite:
-1. Escribir o pegar la entrada del problema (N, M y ciudades).
-2. Cargar ejemplos predefinidos o desde un archivo .txt.
-3. Validar los datos y generar el codigo fuente de MiniZinc correspondiente.
-4. Visualizar y copiar el codigo MiniZinc al portapapeles para llevarlo al IDE de MiniZinc.
-
-IMPORTANTE (Restricciones del Enunciado):
-- NO resuelve el problema en Python (no calcula coordenadas finales del concierto).
-- NO dibuja planos cartesianos ni mapas en la GUI.
-"""
-
 import os
 import tkinter as tk
 from tkinter import ttk, messagebox, filedialog
